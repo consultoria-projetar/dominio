@@ -1,0 +1,22 @@
+﻿name: Compliance Fiscal & LGPD CI
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  blindagem-lgpd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bloquear arquivos fiscais reais e certificados
+        run: |
+          PROIBIDOS=$(git ls-files | grep -E '\.(xls|xlsx|xlsm|xml|pfx|p12)$|SPED.*\.txt$|ECD.*\.txt$|ECF.*\.txt$' || true)
+          if [ -n "$PROIBIDOS" ]; then
+            echo "VIOLACAO LGPD DETECTADA:" && echo "$PROIBIDOS" && exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar sintaxe Python
+        run: python -m compileall -q .

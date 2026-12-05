@@ -1,0 +1,29 @@
+﻿# Credenciais e Certificados Digitais (NUNCA versionar)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Bases Reais de Clientes, XMLs e SPED (Blindagem LGPD / Sigilo Fiscal)
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.xml
+*SPED*.txt
+*EFD*.txt
+*ECD*.txt
+*ECF*.txt
+*.zip
+!tests/fixtures/*.csv
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
